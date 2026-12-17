@@ -1,0 +1,4 @@
+/* точка входа стилей: токены → основа → типографика; стили компонентов — CSS Modules рядом с ними */
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/typography.css';

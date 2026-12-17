@@ -1,0 +1,72 @@
+/* Белая полоса 900 (Figma 905:3436): заголовок 56 на поле 96, серый лид
+   через 64 от верха заголовка; стрелки 48 справа, через 8. Через 72 лента
+   карточек 440 через 12 — уходит за край окна, листается. */
+
+.articles {
+  padding: var(--space-12) 0 var(--space-6);
+  background: var(--color-surface);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-inline: var(--page-margin);
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.arrows {
+  display: flex;
+  gap: var(--space-1);
+  margin-top: 14px;
+}
+
+.arrow {
+  width: var(--size-arrow);
+  height: var(--size-arrow);
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-soft);
+  font-size: var(--font-size-20);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.arrow:hover {
+  background: var(--color-line);
+}
+
+.list {
+  display: flex;
+  gap: var(--space-1-5);
+  margin-top: var(--space-6);
+  padding-inline: var(--page-margin);
+  overflow-x: auto;
+  scroll-padding-inline: var(--page-margin);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .articles {
+    padding-block: var(--space-7-5);
+  }
+
+  .arrows {
+    display: none;
+  }
+
+  .list {
+    margin-top: var(--space-5);
+  }
+}

@@ -1,0 +1,32 @@
+/* Белая полоса (Figma 905:3455): поля 60 / 160, шар 253, через 44 заголовок
+   и лид через 12, через 28 кнопка — всё по центру. */
+
+.final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5-5);
+  padding: var(--space-7-5) var(--page-margin) var(--space-20);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3-5);
+}
+
+.head {
+  display: flex;
+  max-width: var(--size-title-max);
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+@media (max-width: 640px) {
+  .final {
+    padding-bottom: var(--space-12);
+  }
+}

@@ -1,0 +1,38 @@
+/* Полоса 1096 (Figma 899:6097): фото 760, через 40 заголовок 76 (до 1100),
+   лид 800 и кнопка по центру; снизу поле 96. */
+
+.help {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: var(--space-12);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.photo {
+  width: 100%;
+  height: var(--size-photo-band);
+  object-fit: cover;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: var(--space-5) var(--page-margin) 0;
+}
+
+.text h2 {
+  max-width: var(--size-title-max);
+}
+
+.text p {
+  max-width: var(--size-measure-l);
+}
+
+/* кнопка на 72 ниже начала лида: лид в две строки (48) + 24 */
+.text a {
+  margin-top: var(--space-1-5);
+}

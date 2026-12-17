@@ -1,0 +1,161 @@
+/* Карточка шага 353 × 371 (Figma 948:44813). Геометрия — из макета:
+   карточка 300 × 352 со сдвигом 26.7 / 0.5 от слоя шейдера; подпись на 41
+   от верха; кольца и ось шкалы; номер на 138 от верха. */
+
+.step {
+  position: relative;
+  width: var(--size-step-w);
+  height: var(--size-step-h);
+}
+
+/* слой шейдера */
+.glow {
+  position: absolute;
+  inset: 0;
+}
+
+.glowFill {
+  position: relative;
+  width: var(--size-step-w);
+  height: var(--size-step-h);
+  overflow: hidden;
+  border-radius: var(--radius-step-glow);
+  background: radial-gradient(
+    closest-side,
+    rgb(0 255 225) 0%,
+    rgb(16 248 212) 6.25%,
+    rgb(32 240 198) 12.5%,
+    rgb(64 226 170) 25%,
+    rgb(96 211 143) 37.5%,
+    rgb(128 197 116) 50%,
+    rgb(159 182 88) 62.5%,
+    rgb(191 167 61) 75%,
+    rgb(223 153 33) 87.5%,
+    rgb(239 145 20) 93.75%,
+    rgb(255 138 6) 100%
+  );
+  box-shadow: inset 0 2.8px 28.3px 0 var(--color-glint);
+}
+
+/* цифры внутри шейдера — из них перламутр собирает рельеф (в макете «2» и «0») */
+.glowDigit {
+  position: absolute;
+  top: 200.4px;
+  color: var(--color-black);
+  font-variation-settings: var(--width-condensed);
+  font-stretch: 60%;
+  font-weight: var(--weight-condensed-semibold);
+  font-size: var(--font-size-digit);
+  line-height: normal;
+}
+
+.glowDigitA {
+  left: 90.9px;
+}
+
+.glowDigitB {
+  left: 170.5px;
+}
+
+/* карточка поверх шейдера */
+.card {
+  position: absolute;
+  top: 0.5px;
+  left: 26.7px;
+  width: var(--size-step-card-w);
+  height: var(--size-step-card-h);
+  overflow: hidden;
+  border-radius: var(--radius-step-card);
+}
+
+.label {
+  position: absolute;
+  top: 41.1px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  translate: -50% 0;
+  font-family: var(--font-inter);
+  font-size: var(--font-size-19);
+  line-height: normal;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.labelLead,
+.labelMainRegular {
+  font-weight: 400;
+  background: linear-gradient(var(--color-label-from), var(--color-label-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.labelMain {
+  font-weight: 600;
+  color: var(--color-black);
+}
+
+.labelMainRegular {
+  background: linear-gradient(var(--color-label-alt), var(--color-label-from));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* шкала: внешнее и внутреннее кольца из макета, вертикальная ось над ними */
+.ringOuter,
+.ringInner,
+.axis {
+  position: absolute;
+  left: 50%;
+  max-width: none;
+}
+
+.ringOuter {
+  top: calc(142.3px - 11.05px);
+  width: 320.9px;
+  height: 324.4px;
+  translate: calc(-50% - 0.14px) 0;
+}
+
+.ringInner {
+  top: calc(178.9px - 3.16px);
+  width: 212.6px;
+  height: 215px;
+  translate: calc(-50% - 0.14px) 0;
+}
+
+/* ось 83 вертикально от 117.8 — горизонтальная линия из макета, повёрнутая вокруг центра */
+.axis {
+  top: calc(117.8px + 41.5px - 1.58px);
+  width: 83px;
+  height: 3.16px;
+  translate: calc(-50% - 1.71px) 0;
+  rotate: 90deg;
+}
+
+/* номер по центру карточки, под осью шкалы — не зависит от ширины цифр шрифта */
+.number {
+  position: absolute;
+  top: 137.9px;
+  left: 50%;
+  translate: -50% 0;
+  color: var(--color-black);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* Браузер без WebGPU / HTML-in-Canvas (Safari, Firefox): ShaderEffect
+   показывает основу как есть — радужный градиент и служебные цифры. Вместо
+   неё спокойная подложка в цветах шейдера: светлая середина, фиолетовая кайма. */
+:global(html[data-shaders='off']) .glowFill {
+  background: var(--color-pearl-surface);
+  box-shadow:
+    inset 0 0 0 2px var(--color-pearl-edge),
+    inset 0 0 24px 4px color-mix(in srgb, var(--color-pearl-edge) 45%, transparent);
+}
+
+:global(html[data-shaders='off']) .glowDigit {
+  display: none;
+}

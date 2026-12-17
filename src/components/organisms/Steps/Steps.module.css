@@ -1,0 +1,57 @@
+/* Белая полоса 743 (Figma 905:3071): заголовок на 96, лид через 12, через
+   48 ряд карточек 353 × 371 — по одной на четверть ширины 1440, снизу 124. */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-12) 0 calc(var(--space-15) + 4px);
+  background: var(--color-surface);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding-inline: var(--page-margin);
+  text-align: center;
+}
+
+.head h2 {
+  max-width: var(--size-title-max);
+}
+
+.head p {
+  max-width: var(--size-measure-l);
+}
+
+/* четыре колонки по четверти макета, карточка по центру колонки */
+.list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+  width: min(100%, var(--page-max));
+  margin-inline: auto;
+}
+
+/* четыре карточки по 353 помещаются от 1412 — уже по две */
+@media (max-width: 1411px) {
+  .list {
+    grid-template-columns: repeat(2, var(--size-step-w));
+    justify-content: center;
+    gap: var(--space-3);
+  }
+}
+
+@media (max-width: 760px) {
+  .list {
+    grid-template-columns: var(--size-step-w);
+  }
+}
+
+@media (max-width: 640px) {
+  .steps {
+    padding-block: var(--space-7-5);
+  }
+}

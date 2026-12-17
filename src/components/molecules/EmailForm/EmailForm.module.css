@@ -1,0 +1,90 @@
+/* Чёрная капсула 240 (Figma 948:47589): поле с полями 14 / 20, подсказка
+   белым 64% Medium 16 / 20; справа кнопка-стрелка 32 с полями 8 / 8 / 8 / 6.
+   Скругление 46, тень 0 4 8.9 на 2%. */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.form {
+  display: flex;
+  width: var(--size-email);
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: var(--radius-email);
+  background: var(--color-ink-deep);
+  box-shadow: 0 4px 8.9px var(--color-shadow-soft);
+  transition: box-shadow var(--transition-fast);
+}
+
+.form:focus-within {
+  box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-ink);
+}
+
+.input {
+  min-width: 0;
+  flex: 1;
+  padding: 14px 0 14px var(--space-2-5);
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-surface);
+  font: inherit;
+  font-weight: var(--weight-medium);
+  font-size: var(--font-size-16);
+  line-height: 20px;
+  letter-spacing: -0.02em;
+}
+
+.input::placeholder {
+  color: var(--color-placeholder-inverse);
+}
+
+.submit {
+  display: grid;
+  flex: none;
+  width: calc(32px + 14px);
+  height: calc(32px + 16px);
+  padding: var(--space-1) var(--space-1) var(--space-1) 6px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  place-items: center;
+  transition: opacity var(--transition-fast);
+}
+
+.submit img {
+  width: 24px;
+  height: 24px;
+}
+
+.submit:disabled {
+  cursor: progress;
+  opacity: 0.5;
+}
+
+.submit:hover:not(:disabled) img {
+  transform: translateX(2px);
+  transition: transform var(--transition-fast);
+}
+
+.message {
+  text-align: center;
+}
+
+.error {
+  color: var(--color-error);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

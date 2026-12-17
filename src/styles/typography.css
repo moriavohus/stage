@@ -1,0 +1,61 @@
+/* ===== типографика ===== */
+/* Стили макета: заголовки — SF Pro Condensed Bold капсом с интерлиньяжем
+   0.9, текст — SF Pro 16 / 1.5. Компоненты выбирают стиль классом. */
+
+.display {
+  font-variation-settings: var(--width-condensed);
+  font-stretch: 60%;
+  font-weight: var(--weight-condensed-bold);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.display-xl {
+  font-size: var(--font-size-96);
+}
+
+.display-l {
+  font-size: var(--font-size-76);
+}
+
+.display-m {
+  font-size: var(--font-size-56);
+}
+
+/* цифры шагов: Condensed Semibold, интерлиньяж по шрифту */
+.digit {
+  font-variation-settings: var(--width-condensed);
+  font-stretch: 60%;
+  font-weight: var(--weight-condensed-semibold);
+  font-size: var(--font-size-digit);
+  line-height: normal;
+}
+
+.body {
+  font-size: var(--font-size-16);
+  line-height: 1.5;
+}
+
+.medium {
+  font-weight: var(--weight-medium);
+}
+
+.lead {
+  font-size: var(--font-size-18);
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+}
+
+.note {
+  font-size: var(--font-size-14);
+  line-height: 1.5;
+}
+
+.caption {
+  font-size: var(--font-size-12);
+  line-height: 1.5;
+}
+
+.muted {
+  color: var(--color-muted);
+}

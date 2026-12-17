@@ -1,0 +1,89 @@
+/* Белая полоса (Figma 913:14762): поле 120 сверху и 60 снизу, заголовок 76
+   и вводка 734 по центру через 8; через 36 ряд капсул через 8. Капсула:
+   рамка 1 #cacacb, поля 10 / 20, скругление 30, иконка 24 и текст Medium
+   16 через 8. */
+
+.symptoms {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-15) var(--page-margin) var(--space-7-5);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.head {
+  display: flex;
+  max-width: var(--size-measure);
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1);
+  padding-top: var(--space-4-5);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 10px var(--space-2-5);
+  border: 1px solid var(--color-chip-line);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.chip:hover {
+  border-color: var(--color-ink);
+}
+
+.icon {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  overflow: hidden;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* «Жар»: картинка крупнее рамки на 20%, смещена как в макете */
+.zoom img {
+  position: absolute;
+  top: -14.2%;
+  left: -9.24%;
+  width: 120.24%;
+  height: 120.24%;
+  max-width: none;
+}
+
+/* «Плохо сплю»: луна 17.3 × 20 в рамке 13 × 15 — выступает за неё */
+.glyph {
+  width: 13px;
+  height: 15px;
+  overflow: visible;
+}
+
+.glyph img {
+  width: 17.35px;
+  height: 20px;
+  max-width: none;
+}
+
+@media (max-width: 640px) {
+  .symptoms {
+    padding-top: var(--space-7-5);
+  }
+}

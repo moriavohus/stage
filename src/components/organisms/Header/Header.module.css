@@ -1,0 +1,106 @@
+/* Белая полоса 72 (Figma 899:6039): знак на поле 45, разделы через 40
+   по центру, кнопка «Скачать» на поле 48 справа. Прилипает к верху. */
+
+.header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--size-header);
+  padding-inline: var(--page-margin);
+  background: var(--color-surface);
+}
+
+.nav ul {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.nav a {
+  transition: opacity var(--transition-fast);
+}
+
+.nav a:hover {
+  opacity: 0.6;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1-5);
+}
+
+.toggle {
+  display: none;
+  width: var(--size-arrow);
+  height: var(--size-arrow);
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-soft);
+  cursor: pointer;
+}
+
+/* две полосы бургера; открытое меню — крестик */
+.toggle span,
+.toggle span::before {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin-inline: auto;
+  background: currentcolor;
+  transition: transform var(--transition-fast);
+}
+
+.toggle span {
+  position: relative;
+  transform: translateY(-3px);
+}
+
+.toggle span::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+}
+
+.toggle[aria-expanded='true'] span {
+  transform: rotate(45deg);
+}
+
+.toggle[aria-expanded='true'] span::before {
+  top: 0;
+  transform: rotate(-90deg);
+}
+
+@media (max-width: 860px) {
+  .header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .toggle {
+    display: block;
+  }
+
+  /* разделы — панелью под шапкой */
+  .nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    padding: var(--space-3) var(--page-margin) var(--space-5);
+    background: var(--color-surface);
+    box-shadow: 0 1px 0 var(--color-line);
+  }
+
+  .nav:not([data-open]) {
+    display: none;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    gap: var(--space-2-5);
+    font-size: var(--font-size-20);
+  }
+}

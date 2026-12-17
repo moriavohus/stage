@@ -1,0 +1,4 @@
+.orb {
+  width: var(--size-orb);
+  height: var(--size-orb);
+}

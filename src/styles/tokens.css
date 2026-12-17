@@ -1,0 +1,131 @@
+/* ===== токены Stage ===== */
+/* Единственный источник цвета, ритма, размеров и кеглей. Значения — из
+   макета «Stage · Сайт v2 · 1440» (Figma Diploma 899:5155). Переменных в
+   файле нет, цвета там сырыми hex — здесь они сведены в роли. */
+
+:root {
+  /* цвет */
+  --color-ink: #111; /* текст, кнопки */
+  --color-black: #000; /* цифры шагов */
+  --color-muted: #707072; /* подписи, второстепенный текст */
+  --color-surface: #fff;
+  --color-soft: #f5f5f5; /* кнопки-стрелки карусели */
+  --color-line: #e5e5e5; /* линия над подвалом */
+  --color-chip-line: #cacacb; /* рамка капсулы симптома */
+  --color-ink-deep: #000; /* капсула почты */
+  --color-placeholder-inverse: rgb(255 255 255 / 64%); /* подсказка в капсуле почты */
+  --color-shadow-soft: rgb(0 0 0 / 2%);
+  --color-error: #c4314b;
+  --color-page: #ededeb; /* холст макета — на сайте не используется */
+  --color-glint: rgb(255 255 255 / 50%); /* внутренний блик жемчужины */
+  --color-pearl-surface: #ecf0ff; /* светлый тон шейдера карточки шага (stop 1) — запасной вид */
+  --color-pearl-edge: #6866ff; /* фиолетовый тон шейдера (stop 3) — кайма в запасном виде */
+  --color-label-from: rgb(0 0 0 / 60%); /* градиент первой строки подписи шага */
+  --color-label-to: rgb(104 104 104 / 60%);
+  --color-label-alt: rgb(95 95 95 / 60%); /* «прогресс» — градиент наоборот */
+
+  /* ритм */
+  --space-0-5: 3px; /* между заголовком и подписью карточки */
+  --space-1: 8px;
+  --space-1-5: 12px;
+  --space-2-5: 20px;
+  --space-3: 24px;
+  --space-3-5: 28px;
+  --space-4-5: 36px;
+  --space-5: 40px;
+  --space-5-5: 44px;
+  --space-6: 48px; /* поле страницы */
+  --space-7-5: 60px;
+  --space-9: 72px;
+  --space-12: 96px;
+  --space-15: 120px;
+  --space-20: 160px;
+
+  /* поле страницы: 48, а на окнах шире макета — столько, чтобы содержимое
+     стояло в колонке 1440 по центру, а фон и фото шли до краёв */
+  --page-max: 1440px;
+  --page-margin: max(var(--space-6), calc((100vw - var(--page-max)) / 2 + var(--space-6)));
+  --size-hero-text-col: 455px; /* колонка текста обложки без поля: 503 − 48 */
+
+  /* размеры */
+  --size-header: 72px;
+  --size-logo: 96px; /* знак STAGE, 95.6 × 13.2 */
+  --size-hero: 720px;
+  --size-hero-text: 420px; /* колонка текста первого экрана */
+  --size-measure-s: 410px; /* лид первого экрана */
+  --size-measure: 734px; /* вводка «Узнаёшь себя?» */
+  --size-measure-l: 800px; /* лиды секций по центру */
+  --size-title-max: 1100px; /* заголовки секций по центру */
+  --size-email: 240px; /* капсула почты в финале */
+  --radius-email: 46px;
+  --size-icon: 24px; /* иконка в капсуле и списках */
+  --size-orb: 253px; /* шар финала */
+  --size-photo-band: 760px; /* фото «С этим можно что-то сделать» */
+  --size-step-w: 353px; /* карточка шага: слой шейдера 353 × 371 */
+  --size-step-h: 371px;
+  --size-step-card-w: 300px; /* сама карточка на шейдере, 299.8 × 352 */
+  --size-step-card-h: 352px;
+  --radius-step-glow: 94px; /* скругление слоя шейдера */
+  --radius-step-card: 270px; /* скругление карточки */
+  --size-card: 440px; /* карточка статьи */
+  --size-card-photo: 520px;
+  --size-card-text: 420px;
+  --size-arrow: 48px; /* кнопка-стрелка карусели */
+  --size-footer-col: 300px;
+  --size-footer-note: 392px;
+
+  /* скругления */
+  --radius-pill: 30px;
+
+  /* шрифт: SF Pro на Apple, Roboto Flex с той же осью ширины на остальных */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Roboto Flex', system-ui, sans-serif;
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; /* подписи карточек шагов */
+  --width-condensed: 'wdth' 60; /* SF Pro Condensed — ось ширины 60 */
+  --weight-regular: 400;
+  --weight-medium: 510;
+  --weight-condensed-semibold: 650;
+  --weight-condensed-bold: 760;
+
+  --font-size-12: 12px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-18: 18px;
+  --font-size-19: 18.94px; /* подписи карточек шагов */
+  --font-size-20: 20px;
+  --font-size-56: 56px;
+  --font-size-76: 76px;
+  --font-size-96: 96px;
+  --font-size-digit: 178.5px; /* цифры шагов */
+
+  /* движение */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --transition-fast: 0.2s var(--ease-out);
+
+  /* фокус */
+  --focus: 2px solid var(--color-ink);
+  --focus-offset: 3px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --page-margin: var(--space-5);
+    --font-size-96: 72px;
+    --font-size-76: 60px;
+    --font-size-digit: 140px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-margin: 16px;
+    --font-size-96: 56px;
+    --font-size-76: 44px;
+    --font-size-56: 40px;
+    --font-size-digit: 112px;
+    --size-hero: auto;
+    --size-photo-band: 360px;
+    --size-card: 280px;
+    --size-card-photo: 340px;
+    --size-card-text: 280px;
+  }
+}

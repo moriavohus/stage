@@ -1,0 +1,50 @@
+/* Белая полоса 380 (Figma 905:3460): линия сверху на полях, через 48
+   колонки по 300; заголовок колонки Medium, через 16 ссылки серым с шагом 30.
+   Предупреждение 392 от 1000; копирайт 12 на 320 от верха. */
+
+.footer {
+  display: flex;
+  min-height: 380px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-inline: var(--page-margin);
+  padding: var(--space-6) 0 var(--space-6);
+  border-top: 1px solid var(--color-line);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, var(--size-footer-col)) minmax(0, 1fr);
+  align-items: start;
+}
+
+.columns ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: var(--space-2-5);
+}
+
+.note {
+  justify-self: end;
+  max-width: var(--size-footer-note);
+}
+
+@media (max-width: 1024px) {
+  .columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--space-5);
+  }
+
+  .note {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
